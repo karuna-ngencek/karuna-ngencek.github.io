@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "title": "Kerja Bakti Bulanan",
+    "date": "12 Desember 2026",
+    "location": "Balai Dusun Ngencek",
+    "description": "Membersihkan saluran air dan area makam dusun bersama warga."
+  },
+  {
+    "id": 2,
+    "title": "Turnamen Voli Antar RT",
+    "date": "25 Desember 2026",
+    "location": "Lapangan Ngencek",
+    "description": "Memperingati hari libur dengan turnamen persahabatan antar RT."
+  },
+  {
+    "id": 3,
+    "title": "Rapat Evaluasi & Perencanaan",
+    "date": "05 Januari 2027",
+    "location": "Rumah Ketua RT 01",
+    "description": "Membahas program kerja awal tahun dan evaluasi kegiatan sebelumnya."
+  },
+  {
+    "id": 4,
+    "title": "Rapat Pembubaran",
+    "date": "09 Januari 2027",
+    "location": "Rumah Ketua RT 08",
+    "description": "evaluasi kegiatan sebelumnya."
+  }
+]

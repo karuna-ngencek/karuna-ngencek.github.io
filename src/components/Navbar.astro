@@ -1,0 +1,30 @@
+---
+// Navbar.astro
+---
+<nav class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center">
+        <a href="/" class="text-xl font-bold text-green-800">Karuna Ngencek.</a>
+      </div>
+      
+      <!-- Menu Desktop -->
+      <div class="hidden md:flex space-x-8">
+        <a href="/#profil" class="text-gray-600 hover:text-green-700 font-medium transition-colors">Profil</a>
+        <a href="/#program" class="text-gray-600 hover:text-green-700 font-medium transition-colors">Program</a>
+        <a href="/#agenda" class="text-gray-600 hover:text-green-700 font-medium transition-colors">Agenda</a>
+        <a href="/iuran" class="text-gray-600 hover:text-green-700 font-medium transition-colors">Iuran</a>
+        <a href="/#dokumentasi" class="text-gray-600 hover:text-green-700 font-medium transition-colors">Dokumentasi</a>
+        <a href="/#kontak" class="text-gray-600 hover:text-green-700 font-medium transition-colors">Kontak</a>
+      </div>
+
+            <!-- Tombol CTA -->
+      <div class="hidden md:flex">
+        <!-- Ubah href jadi #kontak 👇 -->
+        <a href="#kontak" class="bg-green-700 text-white px-5 py-2 rounded-full font-medium hover:bg-green-800 transition-colors">Gabung</a>
+      </div>
+      </div>
+    </div>
+
+</nav>

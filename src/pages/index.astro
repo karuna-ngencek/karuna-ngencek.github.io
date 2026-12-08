@@ -1,0 +1,100 @@
+---
+// index.astro
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Profile from '../components/Profile.astro';
+import Program from '../components/Program.astro';
+import Agenda from '../components/Agenda.astro';
+import Dokumentasi from '../components/Dokumentasi.astro';
+import Gabung from '../components/Gabung.astro';
+import Footer from '../components/Footer.astro';
+import Iuran from '../components/Iuran.astro';
+---
+<Layout 
+  title="Karang Taruna Dusun Ngencek | Desa Kalikuto" 
+  description="Website resmi Karang Taruna Dusun Ngencek."
+>
+  <!-- 1. Navbar di atas -->
+  <Navbar />
+
+  <!-- 2. Main membungkus semua konten tengah -->
+  <main class="pt-16">
+    
+    <!-- HERO SECTION -->
+    <section class="relative bg-gradient-to-br from-green-50 via-white to-green-100 overflow-hidden min-h-[90vh] flex items-center">
+      
+      <!-- Dekorasi Bulat di Background -->
+      <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+      <div class="absolute top-[20%] right-[-10%] w-72 h-72 bg-yellow-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          
+          <!-- Kiri: Teks -->
+          <div class="text-center md:text-left">
+            <span class="inline-block py-1 px-3 rounded-full bg-green-100 text-green-700 text-sm font-semibold mb-4 border border-green-200">
+              Organisasi Kepemudaan Desa Kalikuto
+            </span>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+              Karang Taruna, <br/>
+              <span class="text-green-600">Dusun Ngencek.</span>
+            </h1>
+            <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+              Muda, Berkarya, dan Berdaya. Wadah kolaborasi pemuda untuk membangun kemajuan sosial, budaya, serta ekonomi kreatif warga Dusun Ngencek.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+              <a href="#profil" class="bg-green-700 text-white px-8 py-3 rounded-full font-bold hover:bg-green-800 transition shadow-lg shadow-green-700/30">
+                Kenali Kami
+              </a>
+              <a href="#agenda" class="bg-white text-green-700 border border-green-200 px-8 py-3 rounded-full font-bold hover:bg-green-50 transition shadow-sm">
+                Lihat Kegiatan
+              </a>
+            </div>
+          </div>
+
+          <!-- Kanan: Gambar / Ilustrasi (Placeholder) -->
+          <div class="relative hidden md:block">
+            <div class="absolute inset-0 bg-gradient-to-tr from-green-400 to-green-200 rounded-3xl transform rotate-3 scale-105 opacity-50 blur-lg"></div>
+            <div class="relative bg-white p-4 rounded-3xl shadow-2xl border border-gray-100">
+              <!-- Ganti src ini dengan foto kegiatan asli nanti -->
+              <img 
+                src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                alt="Pemuda Karang Taruna" 
+                class="rounded-2xl object-cover h-[400px] w-full"
+              />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Panggil Komponen Profil & Agenda (Di dalam Main) -->
+    <Profile />
+	<Program /> 
+    <Agenda />
+	<Iuran />
+	<Dokumentasi />
+	<Gabung />
+  </main>
+  
+  <!-- 4. Footer di luar Main, tapi di dalam Layout -->
+  <Footer />
+
+</Layout>
+
+<!-- 5. Style cukup satu saja di paling bawah -->
+<style>
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+</style>

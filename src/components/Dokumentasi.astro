@@ -1,0 +1,94 @@
+---
+// Dokumentasi.astro
+// Kamu bisa memindahkan data ini ke file JSON terpisah nanti
+const albums = [
+  {
+    id: 1,
+    title: "HUT RI & Malam Gembira Pentas Seni",
+    category: "Event Besar",
+    date: "Agustus 2026",
+    description: "Dokumentasi lomba warga, persiapan panitia, dan penampilan pentas seni pemuda serta.",
+    image: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=800&q=80",
+    link: "#"
+  },
+  {
+    id: 2,
+    title: "Kerja Bakti & Bersih Dusun",
+    category: "Sosial & Lingkungan",
+    date: "Oktober 2026",
+    description: "Kegiatan gotong royong pemuda bersama masyarakat membersihkan saluran air dan fasilitas umum dusun.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWhmjCgqoI2B9z_Jx3JXjSH5CNdgi05UhwwiOhI9Rfqg&s=10",
+    link: "#"
+  },
+  {
+    id: 3,
+    title: "Turnamen Volly Pantai",
+    category: "Olahraga & Kepemudaan",
+    date: "Oktober 2026",
+    description: "Kegiatan turnamen volly pantai antar pemuda dan warga.",
+    image: "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80",
+    link: "#"
+  }
+];
+---
+
+<section id="dokumentasi" class="scroll-mt-24 py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header Section -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-sm font-bold text-green-600 tracking-widest uppercase mb-2">Arsip Foto & Video</h2>
+      <h3 class="text-4xl font-extrabold text-gray-900 mb-6">Dokumentasi Kegiatan Karang Taruna</h3>
+      <p class="text-lg text-gray-600">
+        Kumpulan dokumentasi visual setiap event dan program kerja yang telah terlaksana. Klik tombol album untuk membuka koleksi foto beresolusi penuh di Google Drive.
+      </p>
+    </div>
+
+    <!-- Grid Album -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {albums.map((album) => (
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col">
+          
+          <!-- Gambar Thumbnail -->
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img 
+              src={album.image} 
+              alt={album.title} 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <!-- Konten Card -->
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex justify-between items-center mb-3">
+              <span class="inline-block px-3 py-1 bg-green-100 text-green-800 text-xs font-bold rounded-md">
+                {album.category}
+              </span>
+              <span class="text-xs text-gray-500 font-medium">{album.date}</span>
+            </div>
+            
+            <h4 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-green-700 transition-colors">
+              {album.title}
+            </h4>
+            
+            <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-1">
+              {album.description}
+            </p>
+
+            <a 
+              href={album.link} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="inline-flex items-center gap-2 text-sm font-bold text-green-600 hover:text-green-800 transition-colors mt-auto"
+            >
+              Lihat Album 
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

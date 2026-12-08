@@ -1,0 +1,237 @@
+---
+// Iuran.astro
+import iuranData from '../data/iuran-pengajian.json';
+
+const { data, tarif, periode, update } = iuranData;
+
+const totalWarga = data.length;
+const sudahBayar = data.filter(d => d.status === 'sudah').length;
+const belumBayar = data.filter(d => d.status === 'belum').length;
+const persentase = Math.round((sudahBayar / totalWarga) * 100);
+
+const totalTerkumpul = data
+  .filter(d => d.status === 'sudah')
+  .reduce((sum, d) => sum + (tarif[d.kategori as keyof typeof tarif] || 0), 0);
+
+const totalBelumTerkumpul = data
+  .filter(d => d.status === 'belum')
+  .reduce((sum, d) => sum + (tarif[d.kategori as keyof typeof tarif] || 0), 0);
+
+const formatRp = (angka: number) => {
+  return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+};
+---
+
+<section id="iuran" class="py-24 bg-gray-50 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header Info -->
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900">Iuran Pengajian Dusun</h2>
+        <p class="text-gray-500 text-sm mt-1">Periode: {periode} &bull; Update: {update}</p>
+      </div>
+      <div class="text-sm font-medium bg-gray-100 px-4 py-2 rounded-lg text-gray-700">
+        Kategori A: {formatRp(tarif.A)} | Kategori B: {formatRp(tarif.B)}
+      </div>
+    </div>
+
+    <!-- Kartu Statistik -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <!-- Total Warga -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+        <p class="text-sm text-gray-500 mb-2">Total Warga</p>
+        <p class="text-3xl font-extrabold text-blue-900">{totalWarga} <span class="text-lg font-medium text-gray-500">orang</span></p>
+      </div>
+      <!-- Sudah Bayar -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 border-l-4 border-l-green-500">
+        <p class="text-sm text-gray-500 mb-2">Sudah Bayar</p>
+        <p class="text-3xl font-extrabold text-green-600">{sudahBayar} <span class="text-lg font-medium text-gray-500">orang</span></p>
+        <p class="text-sm font-semibold text-green-700 mt-1">{formatRp(totalTerkumpul)}</p>
+      </div>
+      <!-- Belum Bayar -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 border-l-4 border-l-red-500">
+        <p class="text-sm text-gray-500 mb-2">Belum Bayar</p>
+        <p class="text-3xl font-extrabold text-red-600">{belumBayar} <span class="text-lg font-medium text-gray-500">orang</span></p>
+        <p class="text-sm font-semibold text-red-700 mt-1">{formatRp(totalBelumTerkumpul)}</p>
+      </div>
+      <!-- Capaian -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+        <p class="text-sm text-gray-500 mb-2">Capaian</p>
+        <p class="text-3xl font-extrabold text-blue-900">{persentase}%</p>
+        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-3">
+          <div class="bg-green-500 h-2.5 rounded-full" style={`width: ${persentase}%`}></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Area Filter & Search (Yang kamu minta) -->
+    <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-200 mb-6 flex flex-col lg:flex-row gap-4 justify-between items-center">
+      
+      <!-- Filter RT -->
+      <div class="flex flex-wrap gap-2 w-full lg:w-auto" id="filter-rt-group">
+        <button class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-filter="all">Semua RT</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-filter="RT 11">RT 11</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-filter="RT 12">RT 12</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-filter="RT 13">RT 13</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-filter="RT 14">RT 14</button>
+      </div>
+
+      <!-- Filter Status -->
+      <div class="flex flex-wrap gap-2 w-full lg:w-auto" id="filter-status-group">
+        <button class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-filter="all">Semua</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-filter="sudah">Sudah</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-filter="belum">Belum</button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="w-full lg:w-72">
+        <input type="text" id="search-input" placeholder="Cari ID (11-01) atau nama..." class="w-full px-4 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 outline-none transition text-gray-900 placeholder-gray-400">
+      </div>
+    </div>
+
+    <!-- Tabel Data -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-gray-50 border-b border-gray-200 text-sm text-gray-600">
+              <th class="p-4 font-semibold">ID</th>
+              <th class="p-4 font-semibold">NAMA</th>
+              <th class="p-4 font-semibold">RT</th>
+              <th class="p-4 font-semibold">KATEGORI</th>
+              <th class="p-4 font-semibold">NOMINAL</th>
+              <th class="p-4 font-semibold">STATUS</th>
+            </tr>
+          </thead>
+          <!-- Tambahkan ID untuk body tabel agar mudah di-query JS -->
+          <tbody id="table-body" class="divide-y divide-gray-100">
+            {data.map((warga) => (
+              
+              <tr 
+                class="hover:bg-gray-50 transition-colors data-row"
+                data-rt={warga.rt}
+                data-status={warga.status}
+                data-name={warga.nama.toLowerCase()}
+                data-id={warga.id.toLowerCase()}
+              >
+                <td class="p-4 text-sm text-gray-500 font-mono">{warga.id}</td>
+                <td class="p-4 text-sm font-bold text-gray-900">{warga.nama}</td>
+                <td class="p-4 text-sm text-gray-600">{warga.rt}</td>
+                <td class="p-4 text-sm">
+                  <span class={`px-2 py-1 rounded text-xs font-bold ${warga.kategori === 'A' ? 'bg-blue-100 text-blue-800' : 'bg-yellow-100 text-yellow-800'}`}>
+                    {warga.kategori}
+                  </span>
+                </td>
+                <td class="p-4 text-sm text-gray-600">{formatRp(tarif[warga.kategori as keyof typeof tarif])}</td>
+                <td class="p-4 text-sm">
+                  <span class={`px-3 py-1 rounded-full text-xs font-bold ${warga.status === 'sudah' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                    {warga.status === 'sudah' ? 'Sudah' : 'Belum'}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <!-- Pesan jika data tidak ditemukan -->
+      <div id="no-data-msg" class="hidden p-8 text-center text-gray-500">
+        Tidak ada data yang cocok dengan pencarian/filter.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 👇 JAVASCRIPT UNTUK FILTER & SEARCH 👇 -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const rows = document.querySelectorAll('.data-row');
+    const rtButtons = document.querySelectorAll('#filter-rt-group .filter-btn');
+    const statusButtons = document.querySelectorAll('#filter-status-group .filter-btn');
+    const searchInput = document.getElementById('search-input');
+    const noDataMsg = document.getElementById('no-data-msg');
+    const tableBody = document.getElementById('table-body');
+
+    let currentRT = 'all';
+    let currentStatus = 'all';
+    let searchQuery = '';
+
+    // Styling untuk tombol yang aktif
+    const activeClasses = ['bg-green-700', 'text-white'];
+    const inactiveClasses = ['bg-gray-100', 'text-gray-700', 'hover:bg-gray-200'];
+
+    // Fungsi utama untuk menyaring tabel
+    function filterTable() {
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const rowRT = row.getAttribute('data-rt');
+        const rowStatus = row.getAttribute('data-status');
+        const rowName = row.getAttribute('data-name');
+        const rowId = row.getAttribute('data-id');
+
+        const matchRT = currentRT === 'all' || rowRT === currentRT;
+        const matchStatus = currentStatus === 'all' || rowStatus === currentStatus;
+        const matchSearch = rowName.includes(searchQuery) || rowId.includes(searchQuery);
+
+        if (matchRT && matchStatus && matchSearch) {
+          row.style.display = ''; // Tampilkan
+          visibleCount++;
+        } else {
+          row.style.display = 'none'; // Sembunyikan
+        }
+      });
+
+      // Tampilkan pesan jika kosong
+      if (visibleCount === 0) {
+        noDataMsg.classList.remove('hidden');
+        tableBody.classList.add('hidden');
+      } else {
+        noDataMsg.classList.add('hidden');
+        tableBody.classList.remove('hidden');
+      }
+    }
+
+    // Fungsi ganti state tombol
+    function updateButtonState(buttons, activeValue) {
+      buttons.forEach(btn => {
+        if (btn.getAttribute('data-filter') === activeValue) {
+          btn.classList.remove(...inactiveClasses);
+          btn.classList.add(...activeClasses);
+        } else {
+          btn.classList.remove(...activeClasses);
+          btn.classList.add(...inactiveClasses);
+        }
+      });
+    }
+
+    // Event Listener untuk tombol RT
+    rtButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        currentRT = e.target.getAttribute('data-filter');
+        updateButtonState(rtButtons, currentRT);
+        filterTable();
+      });
+    });
+
+    // Event Listener untuk tombol Status
+    statusButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentStatus = btn.getAttribute('data-filter');
+        updateButtonState(statusButtons, currentStatus);
+        filterTable();
+      });
+    });
+
+    // Event Listener untuk Search
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase();
+      filterTable();
+    });
+
+    // Inisialisasi awal style tombol
+    updateButtonState(rtButtons, 'all');
+    updateButtonState(statusButtons, 'all');
+  });
+</script>

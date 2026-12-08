@@ -1,0 +1,91 @@
+---
+// Profile.astro
+// Data pengurus (Silakan ganti [Nama...] dengan nama asli)
+const pengurus = [
+  { nama: "[Nama]", jabatan: "Ketua", inisial: "BS", warna: "bg-green-100 text-green-700" },
+  { nama: "[Nama]", jabatan: "Wakil Ketua", inisial: "AP", warna: "bg-green-100 text-green-700" },
+  { nama: "[Nama]", jabatan: "Sekretaris", inisial: "SA", warna: "bg-blue-100 text-blue-700" },
+  { nama: "[Nama]", jabatan: "Bendahara", inisial: "RW", warna: "bg-yellow-100 text-yellow-700" },
+  { nama: "[Nama]", jabatan: "Koord. Sosial", inisial: "JS", warna: "bg-gray-100 text-gray-700" },
+  { nama: "[Nama]", jabatan: "Koord. Olahraga", inisial: "MS", warna: "bg-gray-100 text-gray-700" },
+];
+---
+
+<section id="profil" class="scroll-mt-24 py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header Section -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-sm font-bold text-green-600 tracking-widest uppercase mb-2">Tentang Kami</h2>
+      <h3 class="text-4xl font-extrabold text-gray-900 mb-6">Profil Karang Taruna Dusun Ngencek</h3>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        <strong>Karang Taruna Dusun Ngencek</strong> adalah organisasi kepemudaan di Desa Kalikuto, Kecamatan Grabag, Kabupaten Magelang. Kami hadir sebagai wadah pengembangan generasi muda yang berfokus pada pilar sosial, olahraga, seni budaya, dan kemandirian ekonomi untuk memajukan masyarakat dusun.
+      </p>
+    </div>
+
+    <!-- Grid Visi & Misi -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
+      
+      <!-- Visi -->
+      <div class="bg-green-50 p-8 rounded-3xl border border-green-100 flex flex-col justify-center relative overflow-hidden">
+        <div class="absolute -right-4 -top-4 text-8xl text-green-100 opacity-50">”</div>
+        <h4 class="text-2xl font-bold text-green-900 mb-4 relative z-10">Visi Kami</h4>
+        <p class="text-green-800 text-lg leading-relaxed relative z-10 italic">
+          "Mewujudkan pemuda Dusun Ngencek yang berkarakter, kreatif, inovatif, dan berdaya guna demi terciptanya masyarakat dusun yang sejahtera dan harmonis."
+        </p>
+      </div>
+
+      <!-- Misi -->
+      <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100">
+        <h4 class="text-2xl font-bold text-gray-900 mb-6">Misi Kami</h4>
+        <ul class="space-y-4">
+          <li class="flex gap-4">
+            <span class="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-green-200 text-green-700 font-bold">1</span>
+            <p class="text-gray-600">Meningkatkan kualitas sumber daya pemuda melalui pendidikan, pelatihan, dan literasi digital.</p>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-green-200 text-green-700 font-bold">2</span>
+            <p class="text-gray-600">Menjadi penggerak utama dalam kegiatan sosial kemasyarakatan dan pelestarian lingkungan dusun.</p>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-green-200 text-green-700 font-bold">3</span>
+            <p class="text-gray-600">Mengembangkan bakat dan minat pemuda di bidang olahraga, seni, dan budaya lokal.</p>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-green-200 text-green-700 font-bold">4</span>
+            <p class="text-gray-600">Mendorong terciptanya kemandirian ekonomi pemuda melalui kewirausahaan dan UMKM.</p>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Sejarah Singkat -->
+    <div class="max-w-3xl mx-auto text-center mb-20 border-t border-gray-100 pt-16">
+      <h4 class="text-2xl font-bold text-gray-900 mb-4">Sejarah Singkat</h4>
+      <p class="text-gray-600 leading-relaxed">
+        Berdiri sejak [Tahun Berdiri], Karang Taruna Dusun Ngencek lahir dari kesadaran pemuda untuk bersatu dan berkontribusi nyata bagi desa. Dari kegiatan kerja bakti sederhana, kini kami terus bertransformasi menjadi organisasi yang adaptif terhadap perkembangan zaman, termasuk dalam pemanfaatan teknologi digital untuk transparansi dan pelayanan warga.
+      </p>
+    </div>
+
+    <!-- Struktur Organisasi -->
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <h4 class="text-2xl font-bold text-gray-900 mb-2">Struktur Organisasi</h4>
+      <p class="text-gray-500">Masa Bakti 2024 - 2029</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+      {pengurus.map((p) => (
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+          <!-- Inisial Avatar -->
+          <div class={`w-20 h-20 mx-auto rounded-full flex items-center justify-center text-2xl font-bold mb-4 ${p.warna}`}>
+            {p.inisial}
+          </div>
+          <h5 class="text-lg font-bold text-gray-900">{p.nama}</h5>
+          <p class="text-sm font-medium text-green-600 mt-1">{p.jabatan}</p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
