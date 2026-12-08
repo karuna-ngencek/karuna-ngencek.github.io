@@ -1,9 +1,10 @@
-$yaml = @'
+$yaml = @"
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -12,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
 
 jobs:
@@ -33,14 +34,14 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-'@ -replace "`r`n", "`n"
+"@
 
-[System.IO.File]::WriteAllText("$PWD\.github\workflows\deploy.yml", $yaml, [System.Text.UTF8Encoding]::new($false))
+$clean = ($yaml -replace "`r`n", "`n").TrimStart("`r", "`n")
+[System.IO.File]::WriteAllText("$PWD\.github\workflows\deploy.yml", ($clean + "`n"), [System.Text.UTF8Encoding]::new($false))
 git add .github/workflows/deploy.yml
-git commit -m "Fix workflow YAML and encoding"
+git commit -m "Fix deploy.yml syntax for GitHub Pages"
 git push origin main
