@@ -1,10 +1,9 @@
-$yaml = @"
+$yaml = @'
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -38,10 +37,10 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-"@
+'@
 
-$clean = ($yaml -replace "`r`n", "`n").TrimStart("`r", "`n")
-[System.IO.File]::WriteAllText("$PWD\.github\workflows\deploy.yml", ($clean + "`n"), [System.Text.UTF8Encoding]::new($false))
+$normalized = ($yaml -replace "`r`n", "`n" -replace "`r", "`n").TrimStart("`n") + "`n"
+[System.IO.File]::WriteAllText("$PWD\.github\workflows\deploy.yml", $normalized, [System.Text.UTF8Encoding]::new($false))
 git add .github/workflows/deploy.yml
-git commit -m "Fix deploy.yml syntax for GitHub Pages"
+git commit -m "Fix YAML syntax in deploy.yml"
 git push origin main
